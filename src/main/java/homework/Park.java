@@ -15,13 +15,16 @@ public class Park {
         this.countOfAttractions = 0;
     }
 
-    public boolean addAttraction(String attractionName, LocalTime openTime, LocalTime closeTime, int price) {
+    public boolean addAttraction(String attractionName,
+                                 LocalTime openTime,
+                                 LocalTime closeTime,
+                                 int price) {
 
         if (countOfAttractions >= attractions.length) {
             return false;
         }
 
-        attractions[countOfAttractions] = new Attraction(attractionName, openTime,closeTime, price);
+        attractions[countOfAttractions] = new Attraction(attractionName, openTime, closeTime, price);
         countOfAttractions++;
 
         return true;
@@ -43,7 +46,10 @@ public class Park {
         private LocalTime closeTime;
         private int price;
 
-        public Attraction(String name, LocalTime openTime, LocalTime closeTime, int price) {
+        public Attraction(String name,
+                          LocalTime openTime,
+                          LocalTime closeTime,
+                          int price) {
 
             this.name = name;
             this.openTime = openTime;
@@ -61,9 +67,7 @@ public class Park {
                 throw new IllegalArgumentException("Время работы должно быть задано");
             }
             if (!this.openTime.isBefore(this.closeTime)) {
-                throw new IllegalArgumentException(
-                        "Время открытия (" + this.openTime + ") должно быть раньше " +
-                                "времени закрытия (" + this.closeTime + ")");
+                throw new IllegalArgumentException("Время открытия (" + this.openTime + ") должно быть раньше " + "времени закрытия (" + this.closeTime + ")");
             }
             if (this.price == 0 || this.price < 0) {
                 throw new IllegalArgumentException("Стоимость не может быть отрицательной");

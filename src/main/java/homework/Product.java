@@ -5,23 +5,23 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 public class Product {
-    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final DateTimeFormatter DateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private String name;
-    private String productionDate;
+    private LocalDate productionDate;
     private String manufacturer;
     private String country;
     private int price;
     private boolean reserved;
 
-    public Product(String  name,
-                   String  productionDate,
-                   String  manufacturer,
-                   String  country,
-                   int     price,
+    public Product(String name,
+                   String productionDate,
+                   String manufacturer,
+                   String country,
+                   int price,
                    boolean reserved) {
 
         this.name = name;
-        this.productionDate = productionDate;
+        this.productionDate = this.parseProductionDate(productionDate);
         this.manufacturer = manufacturer;
         this.country = country;
         this.price = price;
@@ -30,43 +30,43 @@ public class Product {
         this.validate();
     }
 
-    private void validate() {
-
-        requireText(this.name,           "Название");
-        requireText(this.productionDate, "Дата производства");
-        requireText(this.manufacturer,   "Производитель");
-        requireText(this.country,        "Страна происхождения");
+    private LocalDate parseProductionDate(String productionDate) {
+        LocalDate productionDateLocal;
 
         try {
-            LocalDate.parse(productionDate, DATE_FMT);
+            productionDateLocal = LocalDate.parse(productionDate, DateFormat);
         } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException(
-                    "Дата производства («" + productionDate +
-                            "») должна быть в формате dd.MM.yyyy", e);
+            throw new IllegalArgumentException("Дата производства («" + productionDate + "») должна быть в формате dd.MM.yyyy", e);
         }
 
+        return productionDateLocal;
+    }
+
+    private void validate() {
+
+        requireText(this.name, "Название");
+        requireText(this.manufacturer, "Производитель");
+        requireText(this.country, "Страна происхождения");
+
         if (price < 0) {
-            throw new IllegalArgumentException(
-                    "Цена не может быть отрицательной: " + price);
+            throw new IllegalArgumentException("Цена не может быть отрицательной: " + price);
         }
     }
 
     private static void requireText(String value, String fieldName) {
+
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(
-                    fieldName + " не может быть пустым");
+            throw new IllegalArgumentException(fieldName + " не может быть пустым");
         }
     }
 
-    public void printInfo(){
+    public void printInfo() {
         System.out.println(this);
     }
 
     @Override
     public String toString() {
-        return String.format(
-                "Название: %s | Дата производства: %s | Производитель: %s | " +
-                        "Страна происхождения: %s | Цена: %d | Забронирован: %b",
-                name, productionDate, manufacturer, country, price, reserved);
+        return String.format("Название: %-20s | Дата производства: %-10s | Производитель: %-15s | Страна происхождения: %-10s | Цена: %-6d | Забронирован: %b",
+                name, productionDate.format(DateFormat), manufacturer, country, price, reserved);
     }
 }
